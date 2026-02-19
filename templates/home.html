@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Indoor Navigation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}" />
+</head>
+<body>
+    <div class="home-wrap">
+        <header class="home-header">
+            <h1>Campus Indoor Navigation System</h1>
+            <p class="tagline">Find your way around campus — choose how you'd like to continue.</p>
+        </header>
+
+        <main class="home-main">
+            <div class="card-grid">
+                <!-- Visitor: no login, just continue -->
+                <div class="card">
+                    <div class="card-icon" aria-hidden="true">👤</div>
+                    <h2>Continue as Visitor</h2>
+                    <p>Browse general campus locations: library, office, canteen and more.</p>
+                    <form action="{{ url_for('set_role') }}" method="post" class="card-form">
+                        <input type="hidden" name="role" value="visitor" />
+                        <button type="submit" class="btn btn-visitor">Continue as Visitor</button>
+                    </form>
+                </div>
+
+                <!-- Exam Candidate: no login, just continue -->
+                <div class="card">
+                    <div class="card-icon" aria-hidden="true">📝</div>
+                    <h2>Continue as Exam Candidate</h2>
+                    <p>Get directions to the exam hall only.</p>
+                    <form action="{{ url_for('set_role') }}" method="post" class="card-form">
+                        <input type="hidden" name="role" value="exam_candidate" />
+                        <button type="submit" class="btn btn-candidate">Continue as Exam Candidate</button>
+                    </form>
+                </div>
+
+                <!-- Admin: separate login page (no username/password on home) -->
+                <div class="card card-admin">
+                    <div class="card-icon" aria-hidden="true">🔐</div>
+                    <h2>Admin Login</h2>
+                    <p>Staff only. Full access to map and management.</p>
+                    <a href="{{ url_for('admin_login') }}" class="btn btn-admin">Admin Login</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="home-footer">
+            <small>Indoor Navigation — College Project. Visitors and Exam Candidates do not see admin login.</small>
+        </footer>
+    </div>
+</body>
+</html>

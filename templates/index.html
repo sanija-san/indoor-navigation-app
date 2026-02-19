@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Indoor Navigation Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="header-row">
+                <div>
+                    <h1>Indoor Navigation (No GPS)</h1>
+                    <p class="subtitle">Choose a start and destination to get turn-by-turn, spoken directions.</p>
+                </div>
+                <div class="header-actions">
+                    <span id="role-badge" class="role-badge"></span>
+                    <a href="login.html" id="logout-btn" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="controls">
+                <form id="route-form">
+                    <div class="field">
+                        <label for="start">Start</label>
+                        <select id="start" name="start" required>
+                            <option value="">Select...</option>
+                            {% for key, label in nodes.items() %}
+                                <option value="{{ key }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="end">Destination</label>
+                        <select id="end" name="end" required>
+                            <option value="">Select...</option>
+                            {% for key, label in nodes.items() %}
+                                <option value="{{ key }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit">Get Route</button>
+                        <button type="button" id="speak-btn" disabled>Speak Directions</button>
+                        <button type="button" id="stop-speak-btn" disabled>Stop</button>
+                    </div>
+
+                    <p id="error" class="error"></p>
+                    <p id="summary" class="summary"></p>
+                </form>
+
+                <section class="steps">
+                    <h2>Directions</h2>
+                    <ol id="steps-list"></ol>
+                </section>
+            </section>
+
+            <section class="map-section">
+                <h2>Floor Layout (Navigation View)</h2>
+                <div class="floor-map">
+                    <!-- Corridor spine -->
+                    <div class="corridor corridor-main"></div>
+
+                    <!-- Rooms and key locations mapped along the corridor.
+                         data-node-id matches backend node keys so JS can highlight the active path. -->
+                    <div class="node node-entrance" data-node-id="entrance">
+                        <span class="node-label-strong">Entrance</span>
+                        <span class="node-label-sub">Ground floor entry</span>
+                    </div>
+
+                    <div class="node node-lobby" data-node-id="lobby">
+                        <span class="node-label-strong">Lobby</span>
+                        <span class="node-label-sub">Info & waiting</span>
+                    </div>
+
+                    <div class="node node-corridor_a" data-node-id="corridor_a">
+                        <span class="node-label-strong">Main Corridor</span>
+                        <span class="node-label-sub">Central hallway</span>
+                    </div>
+
+                    <div class="node node-room_101" data-node-id="room_101">
+                        <span class="node-label-strong">Room 101</span>
+                        <span class="node-label-sub">Meeting room</span>
+                    </div>
+
+                    <div class="node node-room_102" data-node-id="room_102">
+                        <span class="node-label-strong">Room 102</span>
+                        <span class="node-label-sub">Office</span>
+                    </div>
+
+                    <div class="node node-exam_hall" data-node-id="exam_hall">
+                        <span class="node-label-strong">Exam Hall</span>
+                        <span class="node-label-sub">Examinations</span>
+                    </div>
+
+                    <div class="node node-staircase" data-node-id="staircase">
+                        <span class="node-label-strong">Staircase</span>
+                        <span class="node-label-sub">To cafeteria level</span>
+                    </div>
+
+                    <div class="node node-cafeteria" data-node-id="cafeteria">
+                        <span class="node-label-strong">Cafeteria</span>
+                        <span class="node-label-sub">Food & seating</span>
+                    </div>
+                </div>
+                <p class="note">
+                    The highlighted bubbles show your path along the main corridor and connected rooms.
+                    Paths are predefined with fixed distances, without any real-time tracking or GPS.
+                </p>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <small>Demo built with Python (Flask), HTML, CSS and JavaScript using browser text-to-speech.</small>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

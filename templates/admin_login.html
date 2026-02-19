@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — Indoor Navigation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}" />
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h1>Admin Login</h1>
+            <p class="subtitle">Staff only. Enter your credentials.</p>
+
+            <form action="{{ url_for('admin_login') }}" method="post" id="admin-login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Username" required autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Password" required autocomplete="current-password" />
+                </div>
+                {% if error %}
+                <p class="error-message visible">{{ error }}</p>
+                {% else %}
+                <p class="error-message" id="error-message" aria-live="polite"></p>
+                {% endif %}
+                <button type="submit" class="btn-submit">Sign in</button>
+            </form>
+
+            <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

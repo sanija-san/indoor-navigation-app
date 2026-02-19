@@ -1,0 +1,73 @@
+/* Admin dashboard: full map + management panel */
+.admin-shell .admin-main {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 700px) {
+    .admin-shell .admin-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.admin-panel {
+    background: rgba(15, 23, 42, 0.92);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    height: fit-content;
+}
+
+.admin-panel h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+
+.admin-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-links li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.admin-links a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.admin-links a:hover {
+    text-decoration: underline;
+}
+
+.admin-links .muted {
+    color: #94a3b8;
+}
+
+.admin-links small {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.admin-map {
+    min-width: 0;
+}
+
+.admin-header .nav-link {
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.admin-header .nav-link:hover {
+    background: rgba(30, 64, 175, 0.3);
+    color: #e0e7ff;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Indoor Navigation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}" />
+</head>
+<body>
+    <div class="app-shell admin-shell">
+        <header class="app-header admin-header">
+            <div class="header-row">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p class="subtitle">Full map access and management controls.</p>
+                </div>
+                <div class="header-actions">
+                    <span class="role-badge">Admin</span>
+                    <a href="{{ url_for('app_navigate') }}" class="nav-link">Navigation App</a>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <section class="admin-panel">
+                <h2>Management</h2>
+                <ul class="admin-links">
+                    <li><a href="{{ url_for('app_navigate') }}">Open full navigation map</a></li>
+                    <li><span class="muted">Location management</span> <small>(placeholder)</small></li>
+                    <li><span class="muted">Access logs</span> <small>(placeholder)</small></li>
+                </ul>
+            </section>
+
+            <section class="map-section admin-map">
+                <h2>Full floor map (all locations)</h2>
+                <div class="floor-map">
+                    <div class="corridor corridor-main"></div>
+                    <div class="node node-entrance" data-node-id="entrance"><span class="node-label-strong">Entrance</span><span class="node-label-sub">Ground floor</span></div>
+                    <div class="node node-lobby" data-node-id="lobby"><span class="node-label-strong">Lobby</span><span class="node-label-sub">Info</span></div>
+                    <div class="node node-corridor_a" data-node-id="corridor_a"><span class="node-label-strong">Corridor A</span><span class="node-label-sub">Central</span></div>
+                    <div class="node node-room_101" data-node-id="room_101"><span class="node-label-strong">Room 101</span><span class="node-label-sub">Library</span></div>
+                    <div class="node node-room_102" data-node-id="room_102"><span class="node-label-strong">Room 102</span><span class="node-label-sub">Office</span></div>
+                    <div class="node node-exam_hall" data-node-id="exam_hall"><span class="node-label-strong">Exam Hall</span><span class="node-label-sub">Exams</span></div>
+                    <div class="node node-staircase" data-node-id="staircase"><span class="node-label-strong">Staircase</span><span class="node-label-sub">Up</span></div>
+                    <div class="node node-cafeteria" data-node-id="cafeteria"><span class="node-label-strong">Cafeteria</span><span class="node-label-sub">Canteen</span></div>
+                </div>
+                <p class="note">Admin view: all locations visible. Use Navigation App for routing.</p>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <small>Admin dashboard — protected route. Non-admin users are redirected to home.</small>
+        </footer>
+    </div>
+</body>
+</html>
